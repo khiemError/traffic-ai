@@ -22,8 +22,14 @@ function refreshIcons() {
 let tab = "file", file = null, sid = null, poll = null, ws = null, camStream = null, camTimer = null;
 
 // --- khởi tạo ---
+const MODEL_LABELS = {
+  "vn5_v8n_e50.pt": "YOLOv8n – Cân bằng (Mặc định)",
+  "vn5_v8s_e50.pt": "YOLOv8s – Độ chính xác cao",
+  "vn5_y11n_e50.pt": "YOLO11n – Tốc độ cao",
+  "yolov8n.pt": "YOLOv8n – COCO gốc",
+};
 fetch("/api/health").then(r => r.json()).then(h => {
-  $("model").innerHTML = h.models.map(m => `<option>${m}</option>`).join("");
+  $("model").replaceChildren(...h.models.map(name => new Option(MODEL_LABELS[name] ?? name, name)));
 }).catch(() => { setMsg("Không kết nối được backend", "err"); notify("error", "Không kết nối được tới máy chủ. Hãy kiểm tra server đang chạy."); });
 renderRows({}, {});
 $("conf").oninput = ({target}) => {

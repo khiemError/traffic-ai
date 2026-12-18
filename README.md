@@ -34,7 +34,7 @@ hoặc dùng Live Server, vì giao diện cần API FastAPI ở cổng `8000`.
 - `app/detector.py` – bọc YOLO, theo dõi, vẽ khung, thống kê
 - `app/main.py` – API: `POST /api/source`, `GET /api/stream/{id}` (MJPEG), `GET /api/stats/{id}`, `POST /api/stop/{id}`, `WS /ws/webcam`
 - `static/index.html` – giao diện
-- `models/` – đặt trọng số `.pt` (ví dụ `best.pt` sau khi fine-tune); giao diện tự liệt kê để chọn
+- `models/` – giao diện hiển thị tên dễ đọc cho bốn mô hình chính. Trọng số mới đặt trực tiếp ở đây sẽ hiện theo tên tệp. Ba bản thử nghiệm cũ (`vn5_label_review.pt`, `vn5_minibus_v8n.pt`, `vn5_ua_detrac39.pt`) được ẩn. Thư mục `models/archive/` chỉ lưu trên máy và không xuất hiện trong danh sách.
 
 ## Kết quả thực nghiệm VN5
 YOLOv8s đạt mAP50–95 cao nhất trên [tập kiểm thử](results/comparison_colab.md) ở kích thước 640 (20,17%). YOLOv8n tinh chỉnh đạt 23,32 FPS trên [năm video](results/real_videos_eval.md) ở kích thước 480 trên CPU. Xem thêm [điểm từng lớp](results/test_per_class_colab.md) và [tốc độ theo kích thước ảnh](results/benchmark_colab_cpu.md).

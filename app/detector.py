@@ -54,10 +54,13 @@ def class_map_from_names(names: dict | list) -> dict[int, str]:
     }
 
 
+RETIRED_MODELS = {"vn5_label_review.pt", "vn5_minibus_v8n.pt", "vn5_ua_detrac39.pt"}
+
+
 def available_models() -> list[str]:
-    """Website chọn phần tử đầu tiên, ưu tiên YOLOv8n đã học 50 epoch."""
+    """Ưu tiên YOLOv8n đã học 50 epoch, bỏ qua bản thử nghiệm còn ở máy cũ."""
     local = sorted(
-        (p.name for p in MODEL_DIR.glob("*.pt") if p.is_file()),
+        (p.name for p in MODEL_DIR.glob("*.pt") if p.is_file() and p.name not in RETIRED_MODELS),
         key=lambda name: (name != "vn5_v8n_e50.pt", name),
     )
     return local or ["yolov8n.pt"]

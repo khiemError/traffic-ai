@@ -102,6 +102,7 @@ progress::-moz-progress-bar { background: var(--class-color); }
 .help span { display: none; position: absolute; z-index: 2; right: 0; bottom: 125%; width: 184px; padding: 10px; background: #333336; box-shadow: 0 4px 18px #0009; color: white; text-align: left; border-radius: 5px; font-size: 13px; }
 .help:hover span, .help:focus span { display: block; }
 @media (max-width: 900px) {
+  #model { font-size: 13px; padding-inline: 4px; }
   .workspace { grid-template-columns: 250px minmax(0,1fr); gap: 12px; }
   .controls section, .actions { padding: 14px; }
   td, th { padding: 7px 8px; }

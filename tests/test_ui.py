@@ -25,6 +25,20 @@ def shot(pg, name):
         pg.screenshot(path=os.path.join(SHOT, name))
 
 
+def test_model_menu(page):
+    page.wait_for_selector("#model option", state="attached")
+    menu = page.locator("#model")
+    assert menu.input_value() == "vn5_v8n_e50.pt"
+    expected = {
+        "vn5_v8n_e50.pt": "YOLOv8n – Cân bằng (Mặc định)",
+        "vn5_v8s_e50.pt": "YOLOv8s – Độ chính xác cao",
+        "vn5_y11n_e50.pt": "YOLO11n – Tốc độ cao",
+        "yolov8n.pt": "YOLOv8n – COCO gốc",
+    }
+    for filename, label in expected.items():
+        assert menu.select_option(label=label) == [filename]
+
+
 def test_upload_and_process(page, test_video):
     page.wait_for_function("document.querySelector('#model').options.length > 0")
     page.set_input_files("#fileInput", str(test_video))

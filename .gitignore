@@ -28,6 +28,7 @@ tmp/
 
 # Baseline and three evaluated VN5 checkpoints
 models/*.pt
+models/archive/
 !models/yolov8n.pt
 !models/vn5_v8n_e50.pt
 !models/vn5_v8s_e50.pt
