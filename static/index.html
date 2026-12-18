@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Traffic Studio · Nhận diện phương tiện giao thông</title>
+  <link rel="stylesheet" href="/static/studio.css">
+  <script defer src="/static/studio.js"></script>
+  <script async src="https://cdn.jsdelivr.net/npm/lucide@0.544.0/dist/umd/lucide.min.js" onload="window.refreshIcons?.()"></script>
+</head>
+<body>
+<header class="mast">
+  <div class="identity"><span class="mark" aria-hidden="true">Ⅲ</span>Traffic Studio</div>
+  <span class="stack">YOLOv8 <span>/</span> ByteTrack</span>
+</header>
+<main>
+  <h1>Giám sát giao thông</h1>
+  <div class="workspace">
+    <aside class="controls panel" aria-label="Điều khiển nhận diện">
+      <section>
+        <h2>Nguồn video</h2>
+        <div class="tabs" role="group" aria-label="Chọn nguồn video">
+          <button class="tab active" data-tab="file" aria-pressed="true"><i data-lucide="upload"></i>Tải video</button>
+          <button class="tab" data-tab="url" aria-pressed="false"><i data-lucide="link"></i>Luồng URL</button>
+          <button class="tab" data-tab="cam" aria-pressed="false"><i data-lucide="webcam"></i>Webcam</button>
+        </div>
+        <div id="tab-file">
+          <button class="drop" id="drop"><i data-lucide="file-video"></i><strong id="fileTitle">Chọn hoặc kéo thả video</strong><small id="fileDetail">MP4, AVI, MOV, MKV, WEBM</small></button>
+          <input type="file" id="fileInput" accept=".mp4,.avi,.mov,.mkv,.webm,video/*" hidden>
+        </div>
+        <div id="tab-url" hidden><label for="urlInput">Địa chỉ luồng</label><input id="urlInput" type="text" placeholder="YouTube, RTSP hoặc HTTP…"></div>
+        <p id="tab-cam" hidden>Cho phép trình duyệt sử dụng camera khi bắt đầu.</p>
+      </section>
+      <section>
+        <h2>Cấu hình suy luận</h2>
+        <label for="model">Mô hình YOLO</label><select id="model"></select>
+        <label for="imgsz">Kích thước ảnh suy luận</label>
+        <select id="imgsz"><option>320</option><option selected>480</option><option>640</option><option>800</option><option>960</option></select>
+        <label for="conf">Ngưỡng tin cậy <output id="confVal" for="conf">0.40</output></label>
+        <input type="range" id="conf" min="0.1" max="0.9" step="0.05" value="0.4">
+        <div class="limits"><span>0.10</span><span>0.90</span></div>
+      </section>
+      <div class="actions">
+        <button id="startBtn"><i data-lucide="play"></i>Bắt đầu nhận diện</button>
+        <button id="stopBtn" disabled><i data-lucide="square"></i>Dừng</button>
+      </div>
+    </aside>
+    <div class="monitor">
+      <section class="panel">
+        <div class="section-head"><h2>Khung quan sát</h2><span class="badge" id="badge">Chưa chạy</span></div>
+        <div id="toasts" aria-live="polite"></div>
+        <div class="screen">
+          <div id="stage"><div id="placeholder"><div><small>Ảnh minh họa</small><strong>Đang chờ nguồn video</strong><span>Chọn nguồn rồi bấm “Bắt đầu nhận diện”.</span></div></div></div>
+          <div class="hud" aria-label="Hiệu năng nhận diện">
+            <div><small>FPS</small><strong id="kFps">0</strong></div>
+            <div><small>Suy luận (ms)</small><strong id="kMs">0</strong></div>
+            <div><small>Khung hình</small><strong id="kFrame">0</strong></div>
+            <div><small>Tin cậy TB</small><strong id="kConf">0%</strong></div>
+          </div>
+        </div>
+        <div class="bar"><div id="progress"></div></div>
+        <div class="msg" id="msg" role="status"></div>
+      </section>
+      <section class="panel stats">
+        <div class="section-head"><h2>Lưu lượng phương tiện</h2><div id="dl"><a id="dlVideo" href="#">Tải video kết quả</a><a id="dlCsv" aria-disabled="true"><i data-lucide="download"></i>Xuất báo cáo CSV</a></div></div>
+        <table>
+          <thead><tr><th>Loại xe</th><th>Tỷ lệ trong khung</th>
+            <th>Hiện tại <button class="help" aria-label="Giải thích số hiện tại" aria-describedby="tipCurrent">?<span role="tooltip" id="tipCurrent">Số xe của lớp này trong khung hình đang xem.</span></button></th>
+            <th>Tổng <button class="help" aria-label="Giải thích tổng" aria-describedby="tipTotal">?<span role="tooltip" id="tipTotal">Số ID khác nhau ByteTrack đã theo dõi trong lớp này từ đầu phiên.</span></button></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </section>
+    </div>
+  </div>
+</main>
+</body>
+</html>

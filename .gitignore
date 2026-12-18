@@ -1,0 +1,34 @@
+# Python and editor state
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.vscode/
+.agents/
+skills-lock.json
+.env
+.env.*
+*.pem
+*.key
+
+# Local academic submissions and archives
+report_overleaf/
+*.zip
+*.docx
+*.pdf
+
+# Generated runtime and experiment artefacts
+uploads/
+outputs/
+runs/
+results/
+datasets/
+tmp/
+
+# Baseline and three evaluated VN5 checkpoints
+models/*.pt
+!models/yolov8n.pt
+!models/vn5_v8n_e50.pt
+!models/vn5_v8s_e50.pt
+!models/vn5_y11n_e50.pt
